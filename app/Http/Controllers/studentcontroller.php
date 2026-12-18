@@ -7,10 +7,10 @@ use Illuminate\Http\Request;
 
 class StudentController extends Controller
 {
-    // Display all students
+    // Display all students in A-Z order
     public function index()
     {
-        $students = Student::latest()->paginate(10);
+        $students = Student::orderBy('name', 'asc')->paginate(10);
 
         return view('students.index', compact('students'));
     }
